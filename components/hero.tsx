@@ -42,7 +42,7 @@ export function Hero() {
           </div>
 
           <p className="mono text-sm text-accent">
-            DevOps Engineer &amp; Cloud Architect
+            DevOps Engineer · Cloud &amp; Automation
           </p>
 
           <p className="mt-5 max-w-md text-pretty text-lg leading-relaxed text-foreground/90">
@@ -50,8 +50,8 @@ export function Hero() {
             Delivery.
           </p>
           <p className="mt-3 max-w-md text-pretty leading-relaxed text-muted-foreground">
-            Building reliable infrastructure at scale — from Terraform to
-            production.
+            Focused on automation, CI/CD, and observability — keeping production
+            reliable at scale.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">

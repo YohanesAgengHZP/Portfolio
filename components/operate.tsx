@@ -41,7 +41,7 @@ const awards = [
 
 const activityLog = [
   { level: "INFO", msg: "Self-service deployment workflows live via n8n" },
-  { level: "INFO", msg: "Multi-cloud Terraform governance: AWS, Azure, GCP" },
+  { level: "INFO", msg: "Multi-cloud governance across AWS, Azure, GCP" },
   { level: "INFO", msg: "Observability: Prometheus, Grafana, Datadog, Elastic" },
 ]
 
