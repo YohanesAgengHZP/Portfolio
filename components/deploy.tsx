@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { StageHeader } from "@/components/stage-header"
-import { Activity, Bot, Coins, GitBranch, Map, Workflow } from "lucide-react"
+import { Activity, Bot, Coins, GitBranch, Map, Workflow, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 type Workload = {
@@ -177,16 +177,31 @@ function WorkloadCard({ workload }: { workload: Workload }) {
         tap to inspect
       </span>
 
-      {/* Hover / tap reveal overlay */}
+      {/* Hover / tap reveal overlay — top-anchored & scrollable so long copy never
+          overflows the card bounds on small screens. */}
       <div
         className={cn(
-          "pointer-events-none absolute inset-0 z-20 flex flex-col justify-center gap-3 bg-background/95 p-6 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100",
-          open ? "opacity-100" : "opacity-0",
+          "absolute inset-0 z-20 flex overflow-y-auto overscroll-contain bg-background/95 p-5 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100",
+          open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
         )}
       >
-        <Detail label="Challenge" value={workload.challenge} />
-        <Detail label="Solution" value={workload.solution} />
-        <Detail label="Impact" value={workload.impact} highlight />
+        {open && (
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label={`Hide details for ${workload.name}`}
+            className="absolute right-2.5 top-2.5 z-30 grid size-7 place-items-center rounded-sm border border-border bg-background/80 text-muted-foreground transition-colors hover:text-foreground [@media(hover:hover)]:hidden"
+          >
+            <X className="size-3.5" />
+          </button>
+        )}
+        {/* m-auto centers the block when it fits, but yields to scrolling
+            (instead of clipping) when the copy is taller than the card. */}
+        <div className="m-auto flex w-full flex-col gap-2.5">
+          <Detail label="Challenge" value={workload.challenge} />
+          <Detail label="Solution" value={workload.solution} />
+          <Detail label="Impact" value={workload.impact} highlight />
+        </div>
       </div>
     </article>
   )
