@@ -1,7 +1,9 @@
 "use client"
 
+import { useState } from "react"
 import { StageHeader } from "@/components/stage-header"
 import { Activity, Bot, Coins, GitBranch, Map, Workflow } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 type Workload = {
   name: string
@@ -87,7 +89,7 @@ export function Deploy() {
         <StageHeader
           id="deploy"
           title="Project Showcase"
-          blurb="Real projects, presented as the production workloads they are. Hover any workload to inspect the engineering behind it."
+          blurb="Real projects, presented as the production workloads they are. Hover or tap any workload to inspect the engineering behind it."
         />
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -102,6 +104,7 @@ export function Deploy() {
 
 function WorkloadCard({ workload }: { workload: Workload }) {
   const Icon = workload.icon
+  const [open, setOpen] = useState(false)
   return (
     <article className="glow-card group relative overflow-hidden rounded-md">
       {/* Architecture node strip */}
@@ -160,8 +163,27 @@ function WorkloadCard({ workload }: { workload: Workload }) {
         </ul>
       </div>
 
-      {/* Hover reveal overlay */}
-      <div className="pointer-events-none absolute inset-0 flex flex-col justify-center gap-3 bg-background/95 p-6 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
+      {/* Tap target — toggles the overlay on touch devices where hover is unavailable */}
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-label={`${open ? "Hide" : "Show"} details for ${workload.name}`}
+        className="absolute inset-0 z-10 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60"
+      />
+
+      {/* Touch affordance — shown only on coarse-pointer (touch) devices */}
+      <span className="mono pointer-events-none absolute bottom-3 right-3 z-20 hidden items-center rounded-sm border border-border bg-background/80 px-1.5 py-0.5 text-[10px] text-muted-foreground [@media(hover:none)]:inline-flex">
+        tap to inspect
+      </span>
+
+      {/* Hover / tap reveal overlay */}
+      <div
+        className={cn(
+          "pointer-events-none absolute inset-0 z-20 flex flex-col justify-center gap-3 bg-background/95 p-6 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100",
+          open ? "opacity-100" : "opacity-0",
+        )}
+      >
         <Detail label="Challenge" value={workload.challenge} />
         <Detail label="Solution" value={workload.solution} />
         <Detail label="Impact" value={workload.impact} highlight />
