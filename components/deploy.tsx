@@ -1,0 +1,197 @@
+"use client"
+
+import { StageHeader } from "@/components/stage-header"
+import { Activity, Bot, Coins, GitBranch, Map, Workflow } from "lucide-react"
+
+type Workload = {
+  name: string
+  icon: typeof Activity
+  uptime: string
+  stack: string[]
+  nodes: string[]
+  challenge: string
+  solution: string
+  impact: string
+}
+
+const workloads: Workload[] = [
+  {
+    name: "Self-Service Deployment Platform",
+    icon: GitBranch,
+    uptime: "99.95%",
+    stack: ["n8n", "GitLab CI", "Kubernetes", "Docker"],
+    nodes: ["request", "approve", "deploy", "verify"],
+    challenge: "Every release required a DevOps engineer, creating a deployment bottleneck.",
+    solution: "Built approval-gated self-service workflows in n8n so developers safely trigger their own releases.",
+    impact: "Developers ship independently; operational overhead cut sharply.",
+  },
+  {
+    name: "RUNA — AI Dev Automation",
+    icon: Bot,
+    uptime: "99.90%",
+    stack: ["Slack", "Jira", "LLM", "GitLab"],
+    nodes: ["jira", "plan", "code", "merge"],
+    challenge: "Routine work from Jira ticket to merge request consumed engineering time on repetitive tasks.",
+    solution: "Built RUNA — a Slack-triggered AI agent that reads a Jira ticket, does the work, and opens a merge request for review. Almost no human in the loop.",
+    impact: "Engineers review instead of writing boilerplate; a human stays only at the final gate.",
+  },
+  {
+    name: "OpenStreetMap Map Platform",
+    icon: Map,
+    uptime: "99.95%",
+    stack: ["OpenStreetMap", "Docker", "Kubernetes", "NGINX"],
+    nodes: ["tiles", "render", "cache", "serve"],
+    challenge: "Third-party map APIs were costly and constrained product map features.",
+    solution: "Self-hosted a custom map stack on OpenStreetMap, tuned to serve live production traffic.",
+    impact: "Serves thousands of map requests daily — in-house, fast, and cost-controlled.",
+  },
+  {
+    name: "Observability Platform",
+    icon: Activity,
+    uptime: "99.95%",
+    stack: ["Prometheus", "Grafana", "Datadog", "Elasticsearch"],
+    nodes: ["metrics", "logs", "traces", "alerts"],
+    challenge: "Limited production visibility slowed incident diagnosis and response.",
+    solution: "Unified metrics, logs, and dashboards across Prometheus, Grafana, Datadog, and Elastic.",
+    impact: "Availability improved from 99.5% to 99.95%.",
+  },
+  {
+    name: "Internal Automation Suite",
+    icon: Workflow,
+    uptime: "99.97%",
+    stack: ["n8n", "Jenkins", "Slack", "GCP"],
+    nodes: ["detect", "alert", "action", "report"],
+    challenge: "Repetitive ops — stale domains, SLA reports, permission requests, pipeline triggers — drained the team.",
+    solution: "Shipped internal services: stale-domain cleanup, monthly traffic reports, SLA-uptime auto-logged to Google Sheets, Slack-triggered Jenkins pipelines, and GCP permission automation.",
+    impact: "Repetitive toil removed; the dev team self-serves and ships faster.",
+  },
+  {
+    name: "Cloud Cost Optimization",
+    icon: Coins,
+    uptime: "99.96%",
+    stack: ["AWS", "GCP", "Kubernetes", "n8n"],
+    nodes: ["audit", "right-size", "autoscale", "track"],
+    challenge: "Cloud spend drifting without right-sizing, autoscaling, or commitment tracking.",
+    solution: "Automated Reserved-Instance coverage alerts, right-sized workloads, and tuned autoscaling across accounts.",
+    impact: "Infrastructure costs reduced while holding performance and reliability.",
+  },
+]
+
+export function Deploy() {
+  return (
+    <section
+      id="deploy"
+      className="relative scroll-mt-24 border-y border-border bg-card/30 py-20 sm:py-28"
+    >
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <StageHeader
+          id="deploy"
+          title="Project Showcase"
+          blurb="Real projects, presented as the production workloads they are. Hover any workload to inspect the engineering behind it."
+        />
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {workloads.map((w) => (
+            <WorkloadCard key={w.name} workload={w} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function WorkloadCard({ workload }: { workload: Workload }) {
+  const Icon = workload.icon
+  return (
+    <article className="glow-card group relative overflow-hidden rounded-md">
+      {/* Architecture node strip */}
+      <div className="blueprint relative h-24 overflow-hidden border-b border-border">
+        <div className="flex h-full items-center justify-between gap-1 px-5">
+          {workload.nodes.map((n, i) => (
+            <div key={n} className="flex flex-1 items-center">
+              <div className="flex flex-col items-center gap-1.5 text-center">
+                <span
+                  className="grid size-7 place-items-center rounded-sm border border-primary/40 bg-primary/10"
+                  style={{ animation: "node-pulse 3s ease-in-out infinite", animationDelay: `${i * 0.3}s` }}
+                >
+                  <span className="size-1.5 rounded-full bg-primary" />
+                </span>
+                <span className="mono text-[9px] text-muted-foreground">{n}</span>
+              </div>
+              {i < workload.nodes.length - 1 && (
+                <span className="mx-0.5 h-px flex-1 bg-border" />
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="p-5">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="grid size-9 place-items-center rounded-sm border border-border bg-background">
+              <Icon className="size-4 text-accent" />
+            </span>
+            <h3 className="text-base font-semibold tracking-tight">
+              {workload.name}
+            </h3>
+          </div>
+          <span className="mono flex shrink-0 items-center gap-1.5 rounded-sm border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-[11px] text-emerald-400">
+            <span className="size-1.5 rounded-full bg-emerald-400" />
+            Healthy
+          </span>
+        </div>
+
+        <div className="mt-4 flex items-center gap-4 mono text-xs text-muted-foreground">
+          <span>
+            uptime <span className="text-foreground">{workload.uptime}</span>
+          </span>
+        </div>
+
+        <ul className="mt-4 flex flex-wrap gap-1.5">
+          {workload.stack.map((s) => (
+            <li
+              key={s}
+              className="mono rounded-sm border border-border px-2 py-0.5 text-[11px] text-muted-foreground"
+            >
+              {s}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Hover reveal overlay */}
+      <div className="pointer-events-none absolute inset-0 flex flex-col justify-center gap-3 bg-background/95 p-6 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
+        <Detail label="Challenge" value={workload.challenge} />
+        <Detail label="Solution" value={workload.solution} />
+        <Detail label="Impact" value={workload.impact} highlight />
+      </div>
+    </article>
+  )
+}
+
+function Detail({
+  label,
+  value,
+  highlight,
+}: {
+  label: string
+  value: string
+  highlight?: boolean
+}) {
+  return (
+    <div>
+      <p className="mono text-[10px] uppercase tracking-wider text-primary">
+        {label}
+      </p>
+      <p
+        className={
+          "mt-0.5 text-sm leading-relaxed " +
+          (highlight ? "text-foreground" : "text-muted-foreground")
+        }
+      >
+        {value}
+      </p>
+    </div>
+  )
+}
