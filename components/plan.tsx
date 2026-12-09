@@ -11,8 +11,8 @@ const principles = [
     desc: "Design for failure: redundancy, health checks, graceful degradation, and tested recovery paths.",
   },
   {
-    title: "Security",
-    desc: "Least-privilege IAM, secrets management, network segmentation, and policy-as-code from day one.",
+    title: "Security First",
+    desc: "Security is designed in, not bolted on: least-privilege IAM, secrets management, network segmentation, and policy-as-code from day one.",
   },
   {
     title: "Cost Efficiency",

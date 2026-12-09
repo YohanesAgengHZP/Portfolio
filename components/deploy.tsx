@@ -18,13 +18,13 @@ type Workload = {
 
 const workloads: Workload[] = [
   {
-    name: "EC2 → EKS Migration (mamipay)",
+    name: "EC2 → EKS Migration (Core Payment System)",
     icon: Container,
     metric: "status: in design",
     stack: ["AWS EKS", "EC2", "Kubernetes", "Terraform"],
     nodes: ["assess", "design", "migrate", "cutover"],
     challenge: "The core payment service still ran on hand-managed EC2 hosts, making scaling and releases slow and risky.",
-    solution: "Designing the move of mamipay onto EKS, alongside day-to-day EKS and AKS administration: node scheduling, egress and networking troubleshooting.",
+    solution: "Designing the move of the core payment system onto EKS, alongside day-to-day EKS and AKS administration: node scheduling, egress and networking troubleshooting.",
     impact: "Payment workloads gain the same deploy, scaling and recovery path as the rest of the platform.",
   },
   {
@@ -126,7 +126,12 @@ function WorkloadCard({ workload }: { workload: Workload }) {
   const Icon = workload.icon
   const [open, setOpen] = useState(false)
   return (
-    <article className="glow-card group relative overflow-hidden rounded-md">
+    <article
+      className="glow-card group relative overflow-hidden rounded-md"
+      // Mouse clicks also toggle `open`; close on leave so the overlay doesn't stick.
+      // Touch fires pointerleave after every tap, so it's excluded.
+      onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
+    >
       {/* Architecture node strip */}
       <div className="blueprint relative h-24 overflow-hidden border-b border-border">
         <div className="flex h-full items-center justify-between gap-1 px-5">
@@ -149,7 +154,7 @@ function WorkloadCard({ workload }: { workload: Workload }) {
         </div>
       </div>
 
-      <div className="p-5">
+      <div className="p-5 [@media(hover:none)]:pb-11">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <span className="grid size-9 place-items-center rounded-sm border border-border bg-background">

@@ -120,7 +120,7 @@ function ContactLink({
         href={href}
         target={href.startsWith("http") ? "_blank" : undefined}
         rel={href.startsWith("http") ? "noreferrer" : undefined}
-        className="mono text-sm text-foreground/90 transition-colors hover:text-foreground"
+        className="mono min-w-0 text-sm wrap-anywhere text-foreground/90 transition-colors hover:text-foreground"
       >
         <span className="sr-only">{label}: </span>
         {value}
