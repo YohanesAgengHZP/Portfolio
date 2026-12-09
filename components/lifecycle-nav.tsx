@@ -100,12 +100,12 @@ export function LifecycleNav() {
                     </span>
                     <span
                       className={cn(
-                        "mono text-[10px] tracking-wider transition-colors duration-300",
+                        "mono text-xs tracking-wider transition-colors duration-300",
                         active
                           ? "text-foreground"
                           : done
                             ? "text-muted-foreground"
-                            : "text-muted-foreground/60 group-hover:text-muted-foreground",
+                            : "text-muted-foreground group-hover:text-foreground",
                       )}
                     >
                       {stage.label}

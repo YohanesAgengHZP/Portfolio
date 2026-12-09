@@ -2,13 +2,13 @@
 
 import { useState } from "react"
 import { StageHeader } from "@/components/stage-header"
-import { Activity, Bot, Coins, GitBranch, Map, Workflow, X } from "lucide-react"
+import { Activity, Bot, Coins, Container, GitBranch, Map, ShieldCheck, Workflow, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 type Workload = {
   name: string
   icon: typeof Activity
-  uptime: string
+  metric: string
   stack: string[]
   nodes: string[]
   challenge: string
@@ -18,19 +18,39 @@ type Workload = {
 
 const workloads: Workload[] = [
   {
+    name: "EC2 → EKS Migration (mamipay)",
+    icon: Container,
+    metric: "status: in design",
+    stack: ["AWS EKS", "EC2", "Kubernetes", "Terraform"],
+    nodes: ["assess", "design", "migrate", "cutover"],
+    challenge: "The core payment service still ran on hand-managed EC2 hosts, making scaling and releases slow and risky.",
+    solution: "Designing the move of mamipay onto EKS, alongside day-to-day EKS and AKS administration: node scheduling, egress and networking troubleshooting.",
+    impact: "Payment workloads gain the same deploy, scaling and recovery path as the rest of the platform.",
+  },
+  {
+    name: "Automated Access & IP Allowlisting",
+    icon: ShieldCheck,
+    metric: "manual access → automated",
+    stack: ["Terraform", "Jenkins", "GCP IAM", "AWS Lambda", "NGINX"],
+    nodes: ["request", "terraform", "sync", "enforce"],
+    challenge: "GCP access requests and nginx allowlists were updated by hand, and Kubernetes node IPs kept changing.",
+    solution: "GCP IAM access granted through Terraform, Jenkins and Cloud Identity Groups; an nginx IP allowlist that syncs AWS Kubernetes node IPs via a Lambda webhook.",
+    impact: "Access and allowlists stay correct without a DevOps engineer in the loop.",
+  },
+  {
     name: "Self-Service Deployment Platform",
     icon: GitBranch,
-    uptime: "99.95%",
-    stack: ["n8n", "GitLab CI", "Kubernetes", "Docker"],
+    metric: "devs self-deploy",
+    stack: ["n8n", "GitLab CI", "Coolify", "Docker"],
     nodes: ["request", "approve", "deploy", "verify"],
     challenge: "Every release required a DevOps engineer, creating a deployment bottleneck.",
-    solution: "Built approval-gated self-service workflows in n8n so developers safely trigger their own releases.",
+    solution: "Built approval-gated self-service workflows in n8n, plus a GitLab CI build / Coolify deploy pipeline on two self-hosted Coolify instances.",
     impact: "Developers ship independently; operational overhead cut sharply.",
   },
   {
     name: "RUNA — AI Dev Automation",
     icon: Bot,
-    uptime: "99.90%",
+    metric: "jira ticket → MR",
     stack: ["Slack", "Jira", "LLM", "GitLab"],
     nodes: ["jira", "plan", "code", "merge"],
     challenge: "Routine work from Jira ticket to merge request consumed engineering time on repetitive tasks.",
@@ -40,7 +60,7 @@ const workloads: Workload[] = [
   {
     name: "OpenStreetMap Map Platform",
     icon: Map,
-    uptime: "99.95%",
+    metric: "self-hosted maps",
     stack: ["OpenStreetMap", "Docker", "Kubernetes", "NGINX"],
     nodes: ["tiles", "render", "cache", "serve"],
     challenge: "Third-party map APIs were costly and constrained product map features.",
@@ -50,28 +70,28 @@ const workloads: Workload[] = [
   {
     name: "Observability Platform",
     icon: Activity,
-    uptime: "99.95%",
-    stack: ["Prometheus", "Grafana", "Datadog", "Elasticsearch"],
+    metric: "SLA 98%",
+    stack: ["ELK Stack", "Filebeat", "Prometheus", "Grafana", "Datadog"],
     nodes: ["metrics", "logs", "traces", "alerts"],
     challenge: "Limited production visibility slowed incident diagnosis and response.",
-    solution: "Unified metrics, logs, and dashboards across Prometheus, Grafana, Datadog, and Elastic.",
-    impact: "Availability improved from 99.5% to 99.95%.",
+    solution: "ELK for logs (Filebeat/Logstash pipelines, ILM retention policies), Grafana dashboards on Prometheus metrics, and Datadog for metrics and alerting.",
+    impact: "Production held at a 98% SLA across AWS, Azure and GCP.",
   },
   {
     name: "Internal Automation Suite",
     icon: Workflow,
-    uptime: "99.97%",
+    metric: "ops time −70%",
     stack: ["n8n", "Jenkins", "Slack", "GCP"],
     nodes: ["detect", "alert", "action", "report"],
     challenge: "Repetitive ops — stale domains, SLA reports, permission requests, pipeline triggers — drained the team.",
     solution: "Shipped internal services: stale-domain cleanup, monthly traffic reports, SLA-uptime auto-logged to Google Sheets, Slack-triggered Jenkins pipelines, and GCP permission automation.",
-    impact: "Repetitive toil removed; the dev team self-serves and ships faster.",
+    impact: "Daily operational time cut by 70%; the dev team self-serves and ships faster.",
   },
   {
     name: "Cloud Cost Optimization",
     icon: Coins,
-    uptime: "99.96%",
-    stack: ["AWS", "GCP", "Kubernetes", "n8n"],
+    metric: "AWS · Azure · GCP",
+    stack: ["AWS", "Azure", "GCP", "Kubernetes", "n8n"],
     nodes: ["audit", "right-size", "autoscale", "track"],
     challenge: "Cloud spend drifting without right-sizing, autoscaling, or commitment tracking.",
     solution: "Automated Reserved-Instance coverage alerts, right-sized workloads, and tuned autoscaling across accounts.",
@@ -119,7 +139,7 @@ function WorkloadCard({ workload }: { workload: Workload }) {
                 >
                   <span className="size-1.5 rounded-full bg-primary" />
                 </span>
-                <span className="mono text-[9px] text-muted-foreground">{n}</span>
+                <span className="mono text-xs text-muted-foreground">{n}</span>
               </div>
               {i < workload.nodes.length - 1 && (
                 <span className="mx-0.5 h-px flex-1 bg-border" />
@@ -139,23 +159,21 @@ function WorkloadCard({ workload }: { workload: Workload }) {
               {workload.name}
             </h3>
           </div>
-          <span className="mono flex shrink-0 items-center gap-1.5 rounded-sm border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-[11px] text-emerald-400">
+          <span className="mono flex shrink-0 items-center gap-1.5 rounded-sm border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-xs text-emerald-400">
             <span className="size-1.5 rounded-full bg-emerald-400" />
             Healthy
           </span>
         </div>
 
         <div className="mt-4 flex items-center gap-4 mono text-xs text-muted-foreground">
-          <span>
-            uptime <span className="text-foreground">{workload.uptime}</span>
-          </span>
+          <span className="text-foreground">{workload.metric}</span>
         </div>
 
         <ul className="mt-4 flex flex-wrap gap-1.5">
           {workload.stack.map((s) => (
             <li
               key={s}
-              className="mono rounded-sm border border-border px-2 py-0.5 text-[11px] text-muted-foreground"
+              className="mono rounded-sm border border-border px-2 py-0.5 text-xs text-muted-foreground"
             >
               {s}
             </li>
@@ -173,7 +191,7 @@ function WorkloadCard({ workload }: { workload: Workload }) {
       />
 
       {/* Touch affordance — shown only on coarse-pointer (touch) devices */}
-      <span className="mono pointer-events-none absolute bottom-3 right-3 z-20 hidden items-center rounded-sm border border-border bg-background/80 px-1.5 py-0.5 text-[10px] text-muted-foreground [@media(hover:none)]:inline-flex">
+      <span className="mono pointer-events-none absolute bottom-3 right-3 z-20 hidden items-center rounded-sm border border-border bg-background/80 px-1.5 py-0.5 text-xs text-muted-foreground [@media(hover:none)]:inline-flex">
         tap to inspect
       </span>
 
@@ -218,7 +236,7 @@ function Detail({
 }) {
   return (
     <div>
-      <p className="mono text-[10px] uppercase tracking-wider text-primary">
+      <p className="mono text-xs uppercase tracking-wider text-glow">
         {label}
       </p>
       <p

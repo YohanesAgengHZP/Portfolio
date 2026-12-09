@@ -6,24 +6,32 @@ const timeline = [
     period: "Dec 2024 — Present",
     role: "DevOps Engineer",
     company: "PT. Git Gow Ayo · Mamikos",
-    desc: "Operating production Kubernetes and multi-cloud infrastructure (AWS, Azure, GCP) for Mamikos. Built CI/CD with GitLab CI and Jenkins that cut deployment lead time by up to 80%, and raised service availability from 99.5% to 99.95% through proactive monitoring and reliability engineering.",
-    tags: ["Kubernetes", "Terraform", "Multi-Cloud", "GitLab CI", "Datadog"],
+    desc: "Keep production at a 98% SLA across AWS, Azure and GCP. Cut daily operational time by 70% by automating routine work with n8n, Terraform and Jenkins. Run EKS and AKS clusters, build CI/CD on Jenkins, GitLab CI and Coolify, and am designing the EC2-to-EKS migration of the core payment service. Plan production upgrades (Ubuntu 24.04, Redis 7.4, PHP 8.2) with backup and rollback steps.",
+    tags: ["Kubernetes", "Terraform", "Multi-Cloud", "Jenkins", "GitLab CI", "ELK", "Datadog"],
     type: "work" as const,
   },
   {
     period: "Jan 2023 — Dec 2024",
     role: "Junior DevOps Engineer",
     company: "PT. Shibly Teknologi Solusi",
-    desc: "Streamlined CI/CD pipelines for 40% faster deployments, introduced containerization and infrastructure-as-code for consistent environments, and cut cloud costs 25% annually while reducing downtime 30% through automation.",
-    tags: ["Docker", "Terraform", "CI/CD", "Cloud"],
+    desc: "Rolled out OpenTelemetry, Prometheus and Grafana monitoring that cut MTTR by 40%, with alerting that improved uptime by 30%. Helped move SMR from a monolith to Docker microservices behind NGINX load balancing, cut Azure production server costs by 70%, and ran servers for the LinkAja CRM and HSSE projects.",
+    tags: ["Azure", "Docker", "NGINX", "OpenTelemetry", "Prometheus", "Kafka"],
     type: "work" as const,
   },
   {
-    period: "Apr 2019 — Dec 2023",
-    role: "B.A. Informatics Engineering",
-    company: "UPN Veteran Yogyakarta",
-    desc: "Thesis: Implementation of Distributed Tracing for Quality-of-Service (QoS) Monitoring in Microservices Architecture.",
-    tags: ["Distributed Tracing", "Microservices", "Observability"],
+    period: "Aug 2021 — Jan 2022",
+    role: "Game Developer (Kampus Merdeka)",
+    company: "Agate Studio",
+    desc: "Built gameplay features in Unity with C#, including physics and simulation, and shipped “Rock Bowling”, a playable 3D game, with a 10-person team.",
+    tags: ["Unity", "C#", "Teamwork"],
+    type: "work" as const,
+  },
+  {
+    period: "2019 — 2023",
+    role: "Bachelor of Informatics Engineering",
+    company: "UPN “Veteran” Yogyakarta",
+    desc: "GPA 3.69 / 4.00. Thesis: Analysis and Implementation of OpenTelemetry as Monitoring Quality of Services in Microservice Using Distributed Tracing.",
+    tags: ["OpenTelemetry", "Distributed Tracing", "Microservices"],
     type: "education" as const,
   },
 ]
@@ -37,18 +45,29 @@ const awards = [
     title: "Engineer of the Quarter — Most Helpful Engineer",
     meta: "Mamikos · Q1 & Q2 2025",
   },
+  {
+    title: "AWS Cloud Practitioner Essentials",
+    meta: "Dicoding · 2024",
+  },
+  {
+    title: "DevOps Fundamentals",
+    meta: "Dicoding · 2023",
+  },
+  {
+    title: "Computer Networking for Beginners",
+    meta: "Dicoding · 2023",
+  },
 ]
 
 const activityLog = [
-  { level: "INFO", msg: "Self-service deployment workflows live via n8n" },
-  { level: "INFO", msg: "Multi-cloud governance across AWS, Azure, GCP" },
-  { level: "INFO", msg: "Observability: Prometheus, Grafana, Datadog, Elastic" },
+  { level: "INFO", msg: "Designing EC2 → EKS migration for core payment service" },
+  { level: "INFO", msg: "Production at 98% SLA across AWS, Azure, GCP" },
+  { level: "INFO", msg: "Observability: ELK, Prometheus, Grafana, Datadog" },
 ]
 
 export function Operate() {
   return (
     <section id="operate" className="relative scroll-mt-24 py-20 sm:py-28">
-      <div className="ambient pointer-events-none absolute inset-0" />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <StageHeader
           id="operate"
@@ -86,7 +105,7 @@ export function Operate() {
                     {e.tags.map((t) => (
                       <li
                         key={t}
-                        className="mono rounded-sm border border-border px-2 py-0.5 text-[11px] text-muted-foreground"
+                        className="mono rounded-sm border border-border px-2 py-0.5 text-xs text-muted-foreground"
                       >
                         {t}
                       </li>
@@ -103,7 +122,7 @@ export function Operate() {
               <div className="flex items-center gap-2 border-b border-border px-4 py-2.5">
                 <Award className="size-3.5 text-glow" />
                 <span className="mono text-xs text-muted-foreground">
-                  recognition
+                  recognition &amp; certifications
                 </span>
               </div>
               <ul className="space-y-4 p-4">
@@ -135,7 +154,7 @@ export function Operate() {
               <ul className="space-y-3 p-4">
                 {activityLog.map((l) => (
                   <li key={l.msg} className="mono text-xs leading-relaxed">
-                    <span className="mr-2 rounded-sm bg-primary/15 px-1.5 py-0.5 text-primary">
+                    <span className="mr-2 rounded-sm bg-primary/15 px-1.5 py-0.5 text-glow">
                       {l.level}
                     </span>
                     <span className="text-muted-foreground">{l.msg}</span>

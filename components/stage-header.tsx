@@ -16,12 +16,12 @@ export function StageHeader({
   return (
     <div className="mb-10">
       <div className="mb-4 flex items-center gap-3">
-        <span className="mono rounded-sm border border-primary/40 bg-primary/10 px-2.5 py-1 text-xs tracking-wider text-primary">
+        <span className="mono rounded-sm border border-primary/40 bg-primary/10 px-2.5 py-1 text-xs tracking-wider text-glow">
           {num} · {stage?.label}
         </span>
         <span className="h-px flex-1 bg-gradient-to-r from-primary/40 to-transparent" />
       </div>
-      <h2 className="glow-text text-balance text-2xl font-bold tracking-tight sm:text-3xl">
+      <h2 className="text-balance text-2xl font-bold tracking-tight sm:text-3xl">
         {title}
       </h2>
       {blurb && (
