@@ -13,7 +13,7 @@ const CODE_LINES = [
   { t: "    }", c: "text-accent" },
   { t: "    stage('Deploy') {", c: "text-accent" },
   { t: "      steps {", c: "text-muted-foreground" },
-  { t: "        sh 'helm upgrade --install app ./chart'", c: "text-muted-foreground" },
+  { t: "        sh 'kubectl apply -f k8s/'", c: "text-muted-foreground" },
   { t: "      }", c: "text-muted-foreground" },
   { t: "    }", c: "text-accent" },
   { t: "  }", c: "text-foreground" },
@@ -21,12 +21,15 @@ const CODE_LINES = [
 ]
 
 const technologies = [
-  { name: "Jenkins", abbr: "Jk" },
-  { name: "Helm", abbr: "He" },
+  { name: "Terraform", logo: "/logos/terraform.svg" },
   { name: "Kubernetes", logo: "/logos/kubernetes.svg" },
+  { name: "Docker", logo: "/logos/docker.svg" },
+  { name: "Jenkins", abbr: "Jk" },
+  { name: "GitLab CI", abbr: "GL" },
   { name: "Bash", abbr: "Sh" },
-  { name: "Git", abbr: "Gt" },
+  { name: "Python", abbr: "Py" },
   { name: "Linux", abbr: "Lx" },
+  { name: "NGINX", abbr: "Nx" },
 ]
 
 export function Code() {
@@ -67,7 +70,7 @@ export function Code() {
         <StageHeader
           id="code"
           title="Pipelines & Deployment as Code"
-          blurb="Delivery logic lives in version control — Jenkinsfiles, Helm charts, Kubernetes manifests, and Bash automation, all reviewed in pull requests and tested in CI. No click-ops, no snowflakes."
+          blurb="Delivery logic lives in version control — Jenkinsfiles, GitLab CI, Terraform, Kubernetes manifests, and Bash/Python automation, all reviewed in merge requests. No click-ops, no snowflakes."
         />
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
@@ -127,7 +130,7 @@ export function Code() {
                           className="size-[18px] object-contain"
                         />
                       ) : (
-                        <span className="mono text-[10px] font-semibold text-primary">
+                        <span className="mono text-xs font-semibold text-glow">
                           {t.abbr}
                         </span>
                       )}
@@ -152,11 +155,11 @@ export function Code() {
               <ul className="space-y-2.5">
                 {[
                   { h: "a3f9c1", m: "feat: parameterized Jenkinsfile multi-env" },
-                  { h: "8b2e07", m: "chore: helm chart values for staging/prod" },
+                  { h: "8b2e07", m: "feat: gcp iam access via cloud identity groups" },
                   { h: "c41d9a", m: "fix: k8s rollout probes + resource limits" },
                 ].map((c) => (
                   <li key={c.h} className="flex items-center gap-3 text-sm">
-                    <span className="mono text-xs text-primary">{c.h}</span>
+                    <span className="mono text-xs text-glow">{c.h}</span>
                     <span className="text-muted-foreground">{c.m}</span>
                   </li>
                 ))}

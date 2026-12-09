@@ -8,7 +8,6 @@ export function Hero() {
       id="home"
       className="relative overflow-hidden border-b border-border pt-28 pb-16 sm:pt-36 sm:pb-24"
     >
-      {/* particle / grid background + ambient purple wash */}
       <div className="grid-bg pointer-events-none absolute inset-0 opacity-50" />
       <div className="ambient pointer-events-none absolute inset-0" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glow/50 to-transparent" />
@@ -22,11 +21,11 @@ export function Hero() {
             </span>
           </div>
 
-          <div className="mb-5 flex items-center gap-4">
-            <div className="relative size-16 shrink-0 overflow-hidden rounded-md border border-glow/40 [box-shadow:0_0_24px_rgba(168,85,247,0.35)]">
+          <div className="mb-5 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+            <div className="relative size-16 shrink-0 overflow-hidden rounded-md border border-glow/40">
               <Image
                 src="/photo_profile.png"
-                alt="Portrait of Ageng Putra"
+                alt="Portrait of Yohanes Ageng Hendrawan Zhamudra Putra"
                 fill
                 sizes="64px"
                 className="object-cover"
@@ -34,15 +33,15 @@ export function Hero() {
               />
             </div>
             <div>
-              <p className="mono text-xs text-primary">$ whoami</p>
-              <h1 className="glow-text text-balance text-3xl font-bold tracking-tight sm:text-4xl">
-                Ageng Putra
+              <p className="mono text-xs text-glow">$ whoami</p>
+              <h1 className="text-balance text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
+                Yohanes Ageng Hendrawan Zhamudra Putra
               </h1>
             </div>
           </div>
 
           <p className="mono text-sm text-accent">
-            DevOps Engineer · Cloud &amp; Automation
+            DevOps Engineer · 3+ years · AWS, Azure &amp; GCP
           </p>
 
           <p className="mt-5 max-w-md text-pretty text-lg leading-relaxed text-foreground/90">
@@ -50,14 +49,15 @@ export function Hero() {
             Delivery.
           </p>
           <p className="mt-3 max-w-md text-pretty leading-relaxed text-muted-foreground">
-            Focused on automation, CI/CD, and observability — keeping production
-            reliable at scale.
+            Running production on Kubernetes (EKS, AKS), CI/CD, Terraform and
+            observability — automating access, deployment and upgrade work that
+            used to be manual.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#plan"
-              className="group inline-flex items-center gap-2 rounded-sm bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all hover:bg-primary/90 hover:[box-shadow:0_0_24px_rgba(168,85,247,0.45)]"
+              className="group inline-flex items-center gap-2 rounded-sm bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
             >
               View Pipeline
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />

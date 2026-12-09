@@ -10,9 +10,9 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Ageng Putra — DevOps Engineer',
+  title: 'Yohanes Ageng Hendrawan Zhamudra Putra — DevOps Engineer',
   description:
-    'Portfolio of Ageng Putra, a DevOps Engineer focused on automation, CI/CD, and observability — building reliable cloud-native systems at scale.',
+    'Portfolio of Yohanes Ageng Hendrawan Zhamudra Putra, a DevOps Engineer with 3+ years running production infrastructure across AWS, Azure and GCP — Kubernetes, CI/CD, Terraform and observability.',
   generator: 'v0.app',
   icons: {
     icon: [

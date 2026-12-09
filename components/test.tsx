@@ -2,16 +2,16 @@ import { StageHeader } from "@/components/stage-header"
 import { Gauge, ShieldCheck, Zap, Activity } from "lucide-react"
 
 const metrics = [
-  { label: "Availability", value: "99.95%", bar: 99 },
-  { label: "Deploy Lead Time", value: "−80%", bar: 90 },
-  { label: "Vulnerabilities", value: "−35%", bar: 85 },
+  { label: "Production SLA", value: "98%", bar: 98 },
+  { label: "Daily Ops Time", value: "−70%", bar: 70 },
+  { label: "MTTR", value: "−40%", bar: 40 },
 ]
 
 const validations = [
   {
-    title: "Security Scanning",
+    title: "Security Hardening",
     icon: ShieldCheck,
-    desc: "Nuclei sweeps flag exposed public endpoints early, alongside dependency and container CVE scans gating releases — reducing vulnerabilities by 35%.",
+    desc: "nginx CSP and security headers, blocking exposure of sensitive files, and remediating a Laravel authentication advisory across services.",
   },
   {
     title: "Incident Response & RCA",
@@ -19,9 +19,9 @@ const validations = [
     desc: "Led production incident investigations and root-cause analysis, shipping preventive fixes for recurring issues.",
   },
   {
-    title: "Reliability Engineering",
+    title: "Safe Upgrades",
     icon: Zap,
-    desc: "Autoscaling, self-healing, and automated failover keep business-critical services available.",
+    desc: "Production upgrades planned with backup and rollback steps — Ubuntu 24.04, Redis 6.0 → 7.4, PHP 8.1 → 8.2, and nginx patching across hosts and containers.",
   },
   {
     title: "Monitoring Validation",
@@ -44,7 +44,7 @@ export function Test() {
         <StageHeader
           id="test"
           title="Quality & Reliability"
-          blurb="Confidence comes from verification. Every change is load-tested, security-scanned, and chaos-tested before it touches production."
+          blurb="Confidence comes from verification. Changes are hardened, monitored, and shipped with a rollback plan before they touch production."
         />
 
         {/* Prometheus-inspired metric panels */}

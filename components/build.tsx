@@ -17,7 +17,6 @@ const artifacts = [
 export function Build() {
   return (
     <section id="build" className="relative scroll-mt-24 py-20 sm:py-28">
-      <div className="ambient pointer-events-none absolute inset-0" />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <StageHeader
           id="build"
@@ -45,7 +44,7 @@ export function Build() {
                       </span>
                       <div>
                         <p className="text-sm font-semibold">{step.label}</p>
-                        <p className="mono text-[11px] text-muted-foreground">
+                        <p className="mono text-xs text-muted-foreground">
                           {step.note}
                         </p>
                       </div>
@@ -70,17 +69,17 @@ export function Build() {
                 className="glow-card flex items-center justify-between gap-4 rounded-md p-5"
               >
                 <div className="flex items-center gap-4">
-                  <span className="mono text-xs text-primary">
+                  <span className="mono text-xs text-glow">
                     #{a.id}
                   </span>
                   <div>
                     <p className="text-sm font-semibold">{a.name}</p>
-                    <p className="mono text-[11px] text-muted-foreground">
+                    <p className="mono text-xs text-muted-foreground">
                       #{a.tag}
                     </p>
                   </div>
                 </div>
-                <span className="mono flex items-center gap-1.5 rounded-sm border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-[11px] text-emerald-400">
+                <span className="mono flex items-center gap-1.5 rounded-sm border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-xs text-emerald-400">
                   <span className="size-1.5 rounded-full bg-emerald-400" />
                   passing
                 </span>

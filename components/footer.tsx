@@ -4,7 +4,7 @@ import { STAGES } from "@/lib/stages"
 
 const socials = [
   { label: "GitHub", href: "https://github.com/YohanesAgengHZP", logo: "/logos/github.svg" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/agengpputra", logo: "/logos/linkedin.svg" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/ageng-putra/", logo: "/logos/linkedin.svg" },
   { label: "Email", href: "mailto:ageng3000@gmail.com", logo: null },
 ]
 
@@ -71,7 +71,7 @@ export function Footer() {
         </div>
 
         <div className="mono mt-10 flex flex-col items-center justify-between gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
-          <span>© {new Date().getFullYear()} ageng_putra</span>
+          <span>© {new Date().getFullYear()} Yohanes Ageng Hendrawan Zhamudra Putra</span>
           <span>built with next.js · deployed on vercel</span>
         </div>
       </div>
