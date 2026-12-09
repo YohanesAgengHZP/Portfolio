@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { Mail, Send, Check } from "lucide-react"
 import { STAGES } from "@/lib/stages"
+import { CopyEmailButton } from "@/components/copy-email-button"
 
 export function Contact() {
   return (
@@ -69,13 +70,18 @@ export function Contact() {
                 Tell me about the role or the infrastructure you&apos;re running.
                 I usually reply within a day.
               </p>
-              <a
-                href="mailto:ageng3000@gmail.com?subject=DevOps%20role"
-                className="mt-6 inline-flex w-fit items-center gap-2 rounded-sm bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-              >
-                Email me
-                <Send className="size-4" />
-              </a>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href="https://mail.google.com/mail/?view=cm&to=ageng3000@gmail.com&su=DevOps%20role"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex w-fit items-center gap-2 rounded-sm bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                >
+                  Email me
+                  <Send className="size-4" />
+                </a>
+                <CopyEmailButton email="ageng3000@gmail.com" />
+              </div>
             </div>
           </div>
         </div>
