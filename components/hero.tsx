@@ -63,7 +63,7 @@ export function Hero() {
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </a>
             <a
-              href="https://drive.google.com/file/d/1j4CIawbtJe0onB4EB9cRSAoxWXPU0WZE/view?usp=sharing"
+              href="https://drive.google.com/file/d/1Zk3FTuVLo7KpFkiI0ZoHchgh38FkiyUJ/view?usp=sharing"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-sm border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-glow/60 hover:bg-primary/10"
