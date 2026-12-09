@@ -6,8 +6,8 @@ const timeline = [
     period: "Dec 2024 — Present",
     role: "DevOps Engineer",
     company: "PT. Git Gow Ayo · Mamikos",
-    desc: "Keep production at a 98% SLA across AWS, Azure and GCP. Cut daily operational time by 70% by automating routine work with n8n, Terraform and Jenkins. Run EKS and AKS clusters, build CI/CD on Jenkins, GitLab CI and Coolify, and am designing the EC2-to-EKS migration of the core payment service. Plan production upgrades (Ubuntu 24.04, Redis 7.4, PHP 8.2) with backup and rollback steps.",
-    tags: ["Kubernetes", "Terraform", "Multi-Cloud", "Jenkins", "GitLab CI", "ELK", "Datadog"],
+    desc: "Keep production at a 98% SLA across AWS, Azure and GCP. Cut daily operational time by 70% by automating routine work with n8n, Terraform and Jenkins. Run EKS and AKS clusters, build CI/CD on Jenkins, GitLab CI and Coolify, and am designing the EC2-to-EKS migration of the core payment service. Plan production upgrades (Ubuntu 24.04, Redis 7.4, PHP 8.2) with backup and rollback steps. Apply a security-first approach: investigate security concerns, follow current advisories, and evaluate tools like Coroot and Nuclei in a research lab.",
+    tags: ["Kubernetes", "Terraform", "Multi-Cloud", "Jenkins", "GitLab CI", "ELK", "Datadog", "Security", "Nuclei"],
     type: "work" as const,
   },
   {

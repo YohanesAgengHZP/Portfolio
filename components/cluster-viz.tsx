@@ -10,7 +10,7 @@ export function ClusterViz() {
   return (
     <div className="panel rounded-md">
       {/* title bar */}
-      <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-border px-4 py-2.5">
         <div className="flex items-center gap-2">
           <span className="relative grid size-2 place-items-center">
             <span className="absolute inset-0 rounded-full bg-emerald-400/70 [animation:pulse-ring_2.2s_ease-out_infinite]" />

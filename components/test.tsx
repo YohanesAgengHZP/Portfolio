@@ -9,9 +9,9 @@ const metrics = [
 
 const validations = [
   {
-    title: "Security Hardening",
+    title: "Security Research & Hardening",
     icon: ShieldCheck,
-    desc: "nginx CSP and security headers, blocking exposure of sensitive files, and remediating a Laravel authentication advisory across services.",
+    desc: "Investigate security concerns in depth and track current advisories and threat news. Evaluate tools like Coroot and Nuclei in a research lab, then ship fixes: nginx CSP and security headers, blocking sensitive-file exposure, and patching a Laravel authentication advisory across services.",
   },
   {
     title: "Incident Response & RCA",
